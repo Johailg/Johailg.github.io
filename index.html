@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Johail Gerard, ML Systems</title>
+<meta name="description" content="Johail Gerard. Current Computer science masters student at UIUC, looking for a summer 2027 internship and full time roles for the start of 2028.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#EDEFF3;
+  --panel:#F7F8FA;
+  --ink:#171A21;
+  --ink-soft:#5C6472;
+  --ink-faint:#8A92A0;
+  --rule:#C9CFDA;
+  --accent:#2C3FA8;
+  --accent-wash:rgba(44,63,168,.07);
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  --measure:64ch;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ground:#14161B;
+    --panel:#1B1E25;
+    --ink:#E4E7ED;
+    --ink-soft:#9AA3B2;
+    --ink-faint:#6B7484;
+    --rule:#2E333D;
+    --accent:#8FA3FF;
+    --accent-wash:rgba(143,163,255,.10);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:16.5px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 28px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-wash);transition:border-color .15s}
+a:hover{border-bottom-color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+/* ---------- masthead ---------- */
+.masthead{padding:44px 0 0;display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;justify-content:space-between}
+.wordmark{
+  font-family:var(--mono);font-weight:600;font-size:14px;letter-spacing:.20em;
+  text-transform:uppercase;margin:0;color:var(--ink)
+}
+.contact{font-family:var(--mono);font-size:12.5px;letter-spacing:.03em;display:flex;gap:20px;flex-wrap:wrap}
+.contact a{border-bottom-color:transparent;color:var(--ink-soft)}
+.contact a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* ---------- hero ---------- */
+.hero{
+  padding:52px 0 60px;margin-top:24px;border-top:1px solid var(--rule);
+  display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;
+}
+.thesis{font-size:26px;line-height:1.34;margin:0 0 22px;max-width:22ch;letter-spacing:-.01em}
+.thesis em{font-style:italic;color:var(--accent)}
+.standfirst{color:var(--ink-soft);font-size:15.5px;margin:0;max-width:38ch}
+.standfirst strong{font-weight:600;color:var(--ink)}
+
+/* ---------- the plot ---------- */
+.plot figure{margin:0}
+.plot svg{width:100%;height:auto;display:block;overflow:visible}
+.grid-line{stroke:var(--rule);stroke-width:1}
+.axis-text{font-family:var(--mono);font-size:9px;fill:var(--ink-faint);letter-spacing:.06em}
+.axis-title{font-family:var(--mono);font-size:9px;fill:var(--ink-soft);letter-spacing:.12em;text-transform:uppercase}
+.fit-line{fill:none;stroke:var(--accent);stroke-width:1.6}
+.baseline{stroke:var(--ink-faint);stroke-width:1;stroke-dasharray:2 4}
+.baseline-label{font-family:var(--mono);font-size:8.5px;fill:var(--ink-faint)}
+.pt circle{fill:var(--ground);stroke:var(--ink);stroke-width:1.6;transition:r .15s}
+.pt .readout{font-family:var(--mono);font-size:9px;fill:var(--ink);opacity:0;transition:opacity .15s;pointer-events:none}
+.pt:hover circle,.pt:focus-visible circle{r:5.5;fill:var(--accent);stroke:var(--accent)}
+.pt:hover .readout,.pt:focus-visible .readout{opacity:1}
+.pt:focus{outline:none}
+.plot figcaption{
+  font-family:var(--mono);font-size:11.5px;line-height:1.65;color:var(--ink-soft);
+  margin-top:16px;padding-left:14px;border-left:2px solid var(--accent)
+}
+.plot figcaption b{color:var(--ink);font-weight:500}
+
+/* ---------- section frame ---------- */
+.band{border-top:1px solid var(--rule);padding:46px 0}
+.band-head{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--ink-faint);margin:0 0 30px
+}
+
+/* ---------- entries with metadata gutter ---------- */
+.entry{display:grid;grid-template-columns:132px 1fr;gap:28px;padding:22px 0;border-top:1px solid var(--rule)}
+.entry:first-of-type{border-top:none;padding-top:0}
+.meta{font-family:var(--mono);font-size:11px;line-height:1.75;color:var(--ink-faint);letter-spacing:.03em}
+.meta span{display:block}
+.meta .meta-key{color:var(--ink-soft)}
+.entry h3{font-family:var(--mono);font-size:15px;font-weight:600;margin:0 0 9px;letter-spacing:-.005em;line-height:1.4}
+.entry h3 a{border-bottom-color:var(--accent-wash)}
+.entry p{margin:0;max-width:var(--measure);color:var(--ink-soft)}
+.entry p+p{margin-top:11px}
+.entry p strong{color:var(--ink);font-weight:600}
+
+/* ---------- inline data strip ---------- */
+.strip{
+  margin-top:16px;display:flex;flex-wrap:wrap;gap:0;
+  border:1px solid var(--rule);border-radius:3px;overflow:hidden;background:var(--panel);max-width:var(--measure)
+}
+.cell{flex:1 1 150px;padding:11px 14px;border-right:1px solid var(--rule)}
+.cell:last-child{border-right:none}
+.cell .num{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--accent);display:block;line-height:1.3}
+.cell .lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-top:3px}
+
+/* ---------- project grid ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+.grid .entry{grid-template-columns:1fr;gap:7px}
+.grid .entry:nth-of-type(2){border-top:none;padding-top:0}
+.grid .meta{display:flex;gap:14px}
+.grid .meta span{display:inline}
+
+/* ---------- education + skills ---------- */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.block h3{font-family:var(--mono);font-size:13px;font-weight:600;margin:0 0 6px}
+.block .sub{font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin:0 0 12px;letter-spacing:.03em}
+.block ul{margin:0;padding:0;list-style:none}
+.block li{color:var(--ink-soft);font-size:15px;padding:3px 0 3px 15px;position:relative}
+.block li::before{content:"";position:absolute;left:0;top:.78em;width:6px;height:1px;background:var(--rule)}
+.block+.block{margin-top:30px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--rule);padding:32px 0 60px;font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* ---------- motion ---------- */
+.fit-line{stroke-dasharray:520;stroke-dashoffset:520;animation:draw 900ms cubic-bezier(.4,0,.2,1) 250ms forwards}
+.pt{opacity:0;animation:appear 400ms ease forwards}
+.pt:nth-of-type(1){animation-delay:.75s}.pt:nth-of-type(2){animation-delay:.83s}
+.pt:nth-of-type(3){animation-delay:.91s}.pt:nth-of-type(4){animation-delay:.99s}
+.pt:nth-of-type(5){animation-delay:1.07s}.pt:nth-of-type(6){animation-delay:1.15s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes appear{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .fit-line{animation:none;stroke-dashoffset:0}
+  .pt{animation:none;opacity:1}
+  *{transition-duration:.01ms!important}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;gap:40px;padding:38px 0 46px}
+  .grid,.cols{grid-template-columns:1fr;gap:0}
+  .cols{gap:34px}
+  .grid .entry:nth-of-type(2){border-top:1px solid var(--rule);padding-top:22px}
+  .thesis{font-size:23px;max-width:none}
+}
+@media (max-width:560px){
+  .wrap{padding:0 20px}
+  .entry{grid-template-columns:1fr;gap:8px}
+  .contact{gap:14px;font-size:11.5px}
+  .thesis{font-size:21px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <h1 class="wordmark">Johail Gerard</h1>
+    <nav class="contact">
+      <a href="mailto:johailg2@illinois.edu">johailg2@illinois.edu</a>
+      <a href="https://github.com/Johailg">github.com/Johailg</a>
+      <a href="https://linkedin.com/in/johail-gerard">linkedin</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="thesis">I'm a computer science masters student at UIUC. I enjoy working on ML systems.</p>
+      <p class="standfirst">Before this I did a BS in Computer Engineering and Mathematics here, and spent last summer at <strong>Gridspace</strong>. Right now I'm looking for a <strong>summer 2027 internship</strong>. I want to work on the systems side of ML: inference serving, memory and caching, distributed infrastructure, or anything close to the hardware.</p>
+    </div>
+
+    <div class="plot">
+      <figure>
+        <svg viewBox="0 0 420 244" role="img" aria-label="Perplexity against prefetch lead time. Six measured points from L=1 to L=64 rising from 5.63 to 8.16, with a fitted power law overlaid and an L=0 baseline at 5.38.">
+          <line class="grid-line" x1="46" y1="210" x2="400" y2="210"></line>
+          <line class="grid-line" x1="46" y1="151" x2="400" y2="151" opacity=".45"></line>
+          <line class="grid-line" x1="46" y1="92" x2="400" y2="92" opacity=".45"></line>
+          <line class="grid-line" x1="46" y1="33" x2="400" y2="33" opacity=".45"></line>
+
+          <text class="axis-text" x="38" y="213" text-anchor="end">5.2</text>
+          <text class="axis-text" x="38" y="154" text-anchor="end">6.2</text>
+          <text class="axis-text" x="38" y="95"  text-anchor="end">7.2</text>
+          <text class="axis-text" x="38" y="36"  text-anchor="end">8.2</text>
+          <text class="axis-title" x="46" y="14">Perplexity</text>
+
+          <text class="axis-text" x="46"  y="226" text-anchor="middle">1</text>
+          <text class="axis-text" x="164" y="226" text-anchor="middle">4</text>
+          <text class="axis-text" x="282" y="226" text-anchor="middle">16</text>
+          <text class="axis-text" x="400" y="226" text-anchor="middle">64</text>
+          <text class="axis-title" x="223" y="240" text-anchor="middle">Lead time L, in decode steps</text>
+
+          <line class="baseline" x1="46" y1="199.2" x2="400" y2="199.2"></line>
+          <text class="baseline-label" x="400" y="196" text-anchor="end">L = 0 &nbsp; 5.382</text>
+
+          <polyline class="fit-line" points="46,184.7 105,163.4 164,140.7 223,116.6 282,91.0 341,63.6 400,34.6"></polyline>
+
+          <g class="pt" tabindex="0" role="button" aria-label="L equals 1, perplexity 5.626">
+            <circle cx="46" cy="184.7" r="4"></circle>
+            <text class="readout" x="56" y="181">L=1 &middot; 5.626</text>
+          </g>
+          <g class="pt" tabindex="0" role="button" aria-label="L equals 4, perplexity 6.351">
+            <circle cx="164" cy="141.7" r="4"></circle>
+            <text class="readout" x="174" y="138">L=4 &middot; 6.351</text>
+          </g>
+          <g class="pt" tabindex="0" role="button" aria-label="L equals 16, perplexity 7.299">
+            <circle cx="282" cy="85.4" r="4"></circle>
+            <text class="readout" x="292" y="82">L=16 &middot; 7.299</text>
+          </g>
+          <g class="pt" tabindex="0" role="button" aria-label="L equals 32, perplexity 7.517">
+            <circle cx="341" cy="72.4" r="4"></circle>
+            <text class="readout" x="330" y="69" text-anchor="end">L=32 &middot; 7.517</text>
+          </g>
+          <g class="pt" tabindex="0" role="button" aria-label="L equals 64, perplexity 8.158">
+            <circle cx="400" cy="34.4" r="4"></circle>
+            <text class="readout" x="389" y="31" text-anchor="end">L=64 &middot; 8.158</text>
+          </g>
+        </svg>
+        <figcaption>
+          <b>ppl = 5.63 &middot; L<sup>0.089</sup></b><br>
+          Two parameters, six doublings, 2% max error. Deciding twice as far ahead costs 6.4% perplexity, so a prefetcher can afford a predictor that takes tens of decode steps to run.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ RESEARCH ============ -->
+  <section class="band">
+    <h2 class="band-head">Research</h2>
+
+    <article class="entry">
+      <div class="meta">
+        <span class="meta-key">Fall 2025 onward</span>
+        <span>Independent</span>
+        <span>Feedback from</span>
+        <span>Prof. M. Zhang, SSAIL</span>
+      </div>
+      <div>
+        <h3><a href="https://github.com/Johailg/kv-cache-prefetcher">KV Cache Prefetching for Long Context Inference</a></h3>
+        <p>A KV cache prefetcher has to decide what to fetch before it knows what it needs. So there are two questions. How far ahead can you decide before the model's loss on the next token starts climbing? And how much is good prediction worth at all?</p>
+        <p>To measure both, I built <strong>kvh</strong>. It runs StreamingLLM, H2O, SnapKV, LRU and a custom learned predictor at a matched byte budget on Qwen3. I scored each of these against the full cache. Every (layer, KV head) picks its own resident set. That is the granularity the cache actually has under GQA. What gets picked inside a head depends on the policy. Individual tokens for H2O and SnapKV, contiguous blocks for the paging ones, learned clusters for mine.</p>
+        <div class="strip">
+          <div class="cell"><span class="num">3.14</span><span class="lab">ppl available to prediction</span></div>
+          <div class="cell"><span class="num">31%</span><span class="lab">captured by H2O</span></div>
+          <div class="cell"><span class="num">4.5%</span><span class="lab">captured by mine</span></div>
+        </div>
+        <p>Lead time turned out to be cheap. That is the curve above. At a matched byte budget, perfect prediction is worth 3.14 perplexity over keeping a recent window and guessing nothing. H2O's heuristic captures 31% of it. Mine captures 4.5%.</p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="meta">
+        <span class="meta-key">2025 to 2026</span>
+        <span>Offline study</span>
+        <span>1,600 sessions</span>
+        <span>3.3M decode steps</span>
+      </div>
+      <div>
+        <h3>Where frequency ranked importance breaks</h3>
+        <p>Most KV eviction methods assume a token that mattered before will matter again, so I ran 1,600 multi turn chat sessions and 3.3M decode steps to check. At 8.6&times; compression, ranking tokens by how often they were attended recovers <strong>0.476</strong> of attention mass, against <strong>0.455</strong> for pinning the sink and predicting nothing at all. The ranking is doing almost no work. My learned predictor beats a fair LRU baseline under roughly 8&times; compression and loses past it, which is a crossover and not a win.</p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="meta">
+        <span class="meta-key">Fall 2025</span>
+        <span>Independent</span>
+        <span>Python</span>
+      </div>
+      <div>
+        <h3><a href="https://github.com/Johailg/Hallucination-Detection-via-Internal-Model-Dynamics">Hallucination Detection via Internal Model Dynamics</a></h3>
+        <p>Pulled per token KV cache states and hidden activations to classify hallucination on TriviaQA. The KV features added <strong>+0.009 AUC</strong> over logits alone, which killed the hypothesis.</p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="meta">
+        <span class="meta-key">2024 to 2025</span>
+        <span>Research Asst.</span>
+        <span>Prof. Zhi-Pei Liang</span>
+      </div>
+      <div>
+        <h3>MRI Denoising</h3>
+        <p>Signal processing methods for image reconstruction under noise.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="band">
+    <h2 class="band-head">Experience</h2>
+    <article class="entry">
+      <div class="meta">
+        <span class="meta-key">Jun to Aug 2025</span>
+        <span>Los Angeles, CA</span>
+      </div>
+      <div>
+        <h3>Gridspace, Software Engineering Intern</h3>
+        <p>Ported the full dev realm from GCP to AWS, covering GKE to EKS, GCE to EC2, GCS to S3 and the networking stack. I wrote AWS resource classes in an internal IaC DSL for single command bring up, and debugged parity across IAM, VPCs and security groups.</p>
+        <p>Traced latency from the first TCP byte at ingress to the first TTS audio frame across the ASR, state machine, LLM and TTS pipeline, with a reproducible testbed and per stage timers to catch regressions. Also built Spanish and English voice ingestion with deterministic schemas and acronym handling, using protected tokens for ASR and structured tokens for TTS to cut mispronunciations.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ BUILT ============ -->
+  <section class="band">
+    <h2 class="band-head">Built</h2>
+    <div class="grid">
+      <article class="entry">
+        <div class="meta"><span>SystemVerilog</span><span>ECE 411 &middot; 2026</span></div>
+        <h3>Out of Order RISC-V Processor</h3>
+        <p>A five stage pipeline extended into a full out of order core: explicit register renaming, a ROB, a split load and store queue, a four lane CDB, and a nonblocking D cache with Tree-PLRU and MSHRs. Verified with constrained random testbenches and RVFI trace comparison.</p>
+      </article>
+
+      <article class="entry">
+        <div class="meta"><span>Go</span><span>ECE 428 &middot; 2025</span></div>
+        <h3>Distributed Systems Stack</h3>
+        <p>A fault tolerant stack on a 10 VM cluster: SWIM failure detection, HyDFS with consistent hashing and quorum replication, and RainStorm, a stream processor with exactly once semantics.</p>
+      </article>
+
+      <article class="entry">
+        <div class="meta"><span>C</span><span>2026, in progress</span></div>
+        <h3>graphlab</h3>
+        <p>Graph algorithms from scratch, starting with a hand rolled SNAP parser into CSR over arena allocated memory, plus a deterministic generator for throughput sweeps.</p>
+      </article>
+
+      <article class="entry">
+        <div class="meta"><span>Python</span><span>2025</span></div>
+        <h3><a href="https://github.com/Johailg/causal-routing-attention">Causal Routing Attention</a></h3>
+        <p>An RL environment testing whether a sparse, dynamically learned causal DAG is a better inductive bias for network routing than flat attention. On a 16 node grid it delivered <strong>59 packets against 37</strong>, while attending 42 nodes instead of 100. The advantage grows with network size and sparsity.</p>
+      </article>
+
+      <article class="entry">
+        <div class="meta"><span>C</span><span>ECE 391 &middot; 2025</span></div>
+        <h3>OS Kernel</h3>
+        <p>A filesystem, keyboard and RTC drivers, UNIX style pipes over a ring buffer, and the locks, mutexes and condition variables underneath them.</p>
+      </article>
+
+      <article class="entry">
+        <div class="meta"><span>C++</span><span>2023</span></div>
+        <h3><a href="https://github.com/Johailg/Chess-Engine-">Chess Engine</a></h3>
+        <p>A bitboard engine with magic bitboards for O(1) sliding piece attacks, Zobrist hashing, and alpha beta search with iterative deepening, LMR, PVS and transposition tables.</p>
+      </article>
+
+      <article class="entry">
+        <div class="meta"><span>Python, MuJoCo</span><span>2026</span></div>
+        <h3>Pick and Place Controller</h3>
+        <p>A scripted controller for a 7 DOF arm on differential IK, generating diverse trajectories to test whether joint space variance collapse at grasp reflects real task structure or is an artifact of how the controller resolves its null space.</p>
+      </article>
+
+      <article class="entry">
+        <div class="meta"><span>Python</span><span>2025</span></div>
+        <h3>LLM Request Scheduling Simulator</h3>
+        <p>A discrete event simulator minimising weighted completion time under memory constraints with online arrivals, on LMSYS traces. I derived a preemption gate inequality and a cascaded filter policy, then shelved it once the literature search turned up the same results.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ TEACHING ============ -->
+  <section class="band">
+    <h2 class="band-head">Teaching</h2>
+    <article class="entry">
+      <div class="meta"><span class="meta-key">CS 446</span><span>Machine Learning</span></div>
+      <div>
+        <h3>Course Assistant</h3>
+        <p>Authored assignments and ran office hours for Prof. Liangyan Gui. I also tutor core engineering courses through Eta Kappa Nu, where I lead exam reviews, and through CARE.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ EDUCATION / SKILLS ============ -->
+  <section class="band">
+    <h2 class="band-head">Education and Tools</h2>
+    <div class="cols">
+      <div>
+        <div class="block">
+          <h3>University of Illinois Urbana-Champaign</h3>
+          <p class="sub">MCS, Master of Computer Science &middot; expected Dec 2027</p>
+          <ul>
+            <li>Applied Parallel Programming (CS 483)</li>
+            <li>Randomized Algorithms (CS 574)</li>
+            <li>Machine Learning for Signals (CS 545)</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>University of Illinois Urbana-Champaign</h3>
+          <p class="sub">BS Computer Engineering and BSLAS Mathematics &middot; May 2026</p>
+          <ul>
+            <li>Distinction in Mathematics</li>
+            <li>Institutional Honors, Grainger Engineering</li>
+            <li>Dean's List, Spring 2023, Fall 2023, Fall 2024</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="block">
+          <h3>Languages</h3>
+          <ul><li>Python, C++, C, Go, SystemVerilog, SQL</li></ul>
+        </div>
+        <div class="block">
+          <h3>ML and Data</h3>
+          <ul>
+            <li>PyTorch, HuggingFace Transformers</li>
+            <li>NumPy, scikit-learn, Pandas, OpenCV</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Infrastructure</h3>
+          <ul>
+            <li>AWS, GCP, Terraform, Kubernetes, Docker</li>
+            <li>Git, Linux, GDB</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Coursework</h3>
+          <ul>
+            <li>Distributed Systems, Computer Architecture, Operating Systems, Algorithms</li>
+            <li>Machine Learning, Deep Learning for Computer Vision</li>
+            <li>Signal Processing, Embedded DSP</li>
+            <li>Real Analysis, Abstract Algebra, Numerical Analysis, Probability</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Urbana, IL</span>
+    <span>Set in IBM Plex</span>
+  </footer>
+
+</div>
+</body>
+</html>
